@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.idx.et/schemas/erfc-020-repayment-record-v3.schema.json",
+  "title": "ERFC-020 v3.3 Consented Repayment Record Credential",
+  "description": "v3.3 Repayment Record Credential for Intelligent Data Exchange (IDX) FinPass: 10 monotonic rules (R1-R10), Path 2 Starter Ladder, Credit Passport v0, and zero citizen royalties.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vct",
+    "iss",
+    "sub",
+    "jti",
+    "iat",
+    "exp",
+    "consent_jti",
+    "score_id",
+    "intake_path",
+    "model_version",
+    "repayment_summary",
+    "reason_codes",
+    "status"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "intake_path": {
+            "const": "PATH_2_STARTER_LADDER"
+          }
+        },
+        "required": [
+          "intake_path"
+        ]
+      },
+      "then": {
+        "properties": {
+          "repayment_summary": {
+            "properties": {
+              "grade": {
+                "const": "STARTER"
+              },
+              "score_0_1000": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "intake_path": {
+            "const": "INSUFFICIENT_HISTORY"
+          }
+        },
+        "required": [
+          "intake_path"
+        ]
+      },
+      "then": {
+        "properties": {
+          "repayment_summary": {
+            "properties": {
+              "grade": {
+                "const": "INSUFFICIENT_HISTORY"
+              },
+              "score_0_1000": {
+                "type": "null"
+              },
+              "coverage_cap_flag": {
+                "const": "INSUFFICIENT_DATA"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "type": "string",
+      "enum": [
+        "https://specs.idx.et/erfc-020/repayment-record/v3",
+        "https://specs.idx.et/erfc-020/repayment-record/v3.3"
+      ]
+    },
+    "iss": {
+      "type": "string",
+      "const": "https://issuer.idx.et"
+    },
+    "sub": {
+      "type": "string",
+      "pattern": "^atok_[a-z0-9_]{8,64}$"
+    },
+    "jti": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "iat": {
+      "type": "integer",
+      "minimum": 1700000000
+    },
+    "exp": {
+      "type": "integer",
+      "minimum": 1700000000
+    },
+    "consent_jti": {
+      "type": "string",
+      "pattern": "^cns_[A-Za-z0-9]{10,48}$"
+    },
+    "score_id": {
+      "type": "string",
+      "pattern": "^scr_[a-f0-9]{16,32}$"
+    },
+    "intake_path": {
+      "type": "string",
+      "enum": [
+        "PATH_1_TRADELINES",
+        "PATH_2_STARTER_LADDER",
+        "INSUFFICIENT_HISTORY"
+      ]
+    },
+    "model_version": {
+      "type": "string",
+      "enum": [
+        "idx-tradeline-10r-v3",
+        "idx-shadow-ml-v3"
+      ]
+    },
+    "credential_format": {
+      "type": "string",
+      "enum": [
+        "dc+sd-jwt",
+        "jwt-vc-json"
+      ]
+    },
+    "disclosure_mode": {
+      "type": "string",
+      "enum": [
+        "SUMMARY_V0_PILOT",
+        "SD_JWT_SELECTIVE_PHASE2"
+      ]
+    },
+    "repayment_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grade",
+        "score_0_1000",
+        "loans_repaid_count",
+        "on_time_12m_pct",
+        "max_dpd_6m",
+        "months_since_first_loan",
+        "distinct_good_lenders",
+        "open_loans_and_7d_inquiries",
+        "nbe_crs_negative_clear",
+        "coverage_cap_flag"
+      ],
+      "properties": {
+        "grade": {
+          "type": "string",
+          "enum": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "STARTER",
+            "INSUFFICIENT_HISTORY",
+            "D"
+          ]
+        },
+        "score_0_1000": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 300,
+          "maximum": 900
+        },
+        "loans_repaid_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "on_time_12m_pct": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0
+        },
+        "max_dpd_6m": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "months_since_first_loan": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distinct_good_lenders": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open_loans_and_7d_inquiries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nbe_crs_negative_clear": {
+          "type": "boolean"
+        },
+        "coverage_cap_flag": {
+          "type": "string",
+          "enum": [
+            "FULL",
+            "PARTIAL_COVERAGE",
+            "STARTER_CAP",
+            "INSUFFICIENT_DATA"
+          ]
+        }
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "plain_reason_en",
+          "plain_reason_am",
+          "plain_reason_om"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^R([1-9]|10)$"
+          },
+          "plain_reason_en": {
+            "type": "string"
+          },
+          "plain_reason_am": {
+            "type": "string"
+          },
+          "plain_reason_om": {
+            "type": "string"
+          },
+          "plain_reason_ti": {
+            "type": "string"
+          },
+          "plain_reason_so": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "idx",
+        "uri"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "passport_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passport_id",
+        "passport_status"
+      ],
+      "properties": {
+        "passport_id": {
+          "type": "string",
+          "pattern": "^psp_[A-Za-z0-9]{8,32}$"
+        },
+        "passport_status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "VALID",
+            "SUPERSEDED",
+            "EXPIRED",
+            "REVOKED",
+            "LOCKED_72H"
+          ]
+        },
+        "superseded_by_score_id": {
+          "type": "string"
+        }
+      }
+    },
+    "credit_risk_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score_0_1000", "grade", "calibrated_pd_band", "calibration_segment", "calibration_version", "rule_config_sha256"],
+      "properties": {
+        "score_0_1000": { "type": ["integer", "null"], "minimum": 300, "maximum": 900 },
+        "grade": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "STARTER", "INSUFFICIENT_HISTORY", "D"] },
+        "calibrated_pd_band": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["pd_point_pct", "pd_lower_pct", "pd_upper_pct", "horizon_days", "macro_intercept_bps"],
+          "properties": {
+            "pd_point_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+            "pd_lower_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+            "pd_upper_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+            "horizon_days": { "type": "integer", "enum": [30, 90, 180, 365] },
+            "macro_intercept_bps": { "type": "integer", "minimum": -500, "maximum": 1000 }
+          }
+        },
+        "calibration_segment": { "type": "string", "enum": ["RETAIL_SHORT_CYCLE", "MSME_WORKING_CAPITAL", "SHARIA_IFB", "AGRI_SEASONAL", "STARTER_UNSCORED"] },
+        "calibration_version": { "type": "string", "pattern": "^cal-[a-z0-9-]+-v[0-9]+\\.[0-9]+$" },
+        "rule_config_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "evidence_strength_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier_1_5", "composite_index_0_100", "coverage_cap_flag", "anchor_dominance_capped", "components"],
+      "properties": {
+        "tier_1_5": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "composite_index_0_100": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "coverage_cap_flag": { "type": "string", "enum": ["FULL", "PARTIAL_COVERAGE", "STARTER_CAP", "INSUFFICIENT_DATA"] },
+        "anchor_dominance_capped": { "type": "boolean" },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["furnishers_score", "instalments_score", "closed_loans_score", "seasoning_score", "freshness_score"],
+          "properties": {
+            "furnishers_score": { "type": "integer", "minimum": 0, "maximum": 25 },
+            "instalments_score": { "type": "integer", "minimum": 0, "maximum": 25 },
+            "closed_loans_score": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "seasoning_score": { "type": "integer", "minimum": 0, "maximum": 15 },
+            "freshness_score": { "type": "integer", "minimum": 0, "maximum": 15 }
+          }
+        }
+      }
+    },
+    "stacking_velocity_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["open_loans_count", "weighted_inquiries_7d_ceil", "v_stack_total", "velocity_status", "product_threshold_applied"],
+      "properties": {
+        "open_loans_count": { "type": "integer", "minimum": 0 },
+        "weighted_inquiries_7d_ceil": { "type": "integer", "minimum": 0 },
+        "v_stack_total": { "type": "integer", "minimum": 0 },
+        "velocity_status": { "type": "string", "enum": ["CLEAR", "CAUTION", "ELEVATED_INQUIRY_BURST", "STACKING_LOCK_ACTIVE"] },
+        "product_threshold_applied": { "type": "string", "enum": ["STARTER_2", "CONSUMER_4", "MSME_5"] }
+      }
+    },
+    "identity_fraud_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fraud_status", "sim_swap_cooling_active", "device_burst_flagged", "agent_anomaly_flagged", "account_name_match_required", "reason_codes"],
+      "properties": {
+        "fraud_status": { "type": "string", "enum": ["CLEAR", "STEP_UP_REQUIRED", "ELEVATED_REVIEW", "BLOCKED"] },
+        "sim_swap_cooling_active": { "type": "boolean" },
+        "device_burst_flagged": { "type": "boolean" },
+        "agent_anomaly_flagged": { "type": "boolean" },
+        "account_name_match_required": { "type": "boolean" },
+        "reason_codes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "reported_debt_burden_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["active_principal_etb_cents", "reported_monthly_debt_service_etb_cents", "ifb_dsr_3333bps_compliant", "non_underwriting_disclaimer"],
+      "properties": {
+        "active_principal_etb_cents": { "type": "integer", "minimum": 0 },
+        "reported_monthly_debt_service_etb_cents": { "type": "integer", "minimum": 0 },
+        "ifb_dsr_3333bps_compliant": { "type": ["boolean", "null"] },
+        "non_underwriting_disclaimer": { "type": "string", "const": "REPORTED_TRADELINES_ONLY_NOT_INCOME_AFFORDABILITY" }
+      }
+    },
+    "counterfactuals": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_grade", "points_needed", "action_code", "plain_text_en", "plain_text_am", "plain_text_om"],
+        "properties": {
+          "target_grade": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1"] },
+          "points_needed": { "type": "integer", "minimum": 1 },
+          "action_code": { "type": "string" },
+          "sharia_ifb_mode": { "type": "boolean" },
+          "plain_text_en": { "type": "string" },
+          "plain_text_am": { "type": "string" },
+          "plain_text_om": { "type": "string" },
+          "plain_text_ti": { "type": "string" },
+          "plain_text_so": { "type": "string" }
+        }
+      }
+    },
+    "early_warning_signal": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["ews_phase", "dpd30_prob_30d_pct", "ews_band", "trigger_drivers"],
+      "properties": {
+        "ews_phase": { "type": "string", "const": "PHASE_2_T4_MONITORING" },
+        "dpd30_prob_30d_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+        "ews_band": { "type": "string", "enum": ["GREEN", "AMBER", "RED"] },
+        "trigger_drivers": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "vct": "https://specs.idx.et/erfc-020/repayment-record/v3",
+  "iss": "https://issuer.idx.et",
+  "sub": "atok_starter_0123456789abcdef",
+  "jti": "4f8b92c1-7d3e-4a12-9c88-1f2a3b4c5d6e",
+  "iat": 1796600000,
+  "exp": 1796686400,
+  "consent_jti": "cns_v3starter001",
+  "score_id": "scr_abcdef0123456789",
+  "intake_path": "PATH_2_STARTER_LADDER",
+  "model_version": "idx-tradeline-10r-v3",
+  "repayment_summary": {
+    "grade": "STARTER",
+    "score_0_1000": null,
+    "loans_repaid_count": 0,
+    "on_time_12m_pct": 0.0,
+    "max_dpd_6m": 0,
+    "months_since_first_loan": 0,
+    "distinct_good_lenders": 0,
+    "open_loans_and_7d_inquiries": 0,
+    "nbe_crs_negative_clear": true,
+    "coverage_cap_flag": "STARTER_CAP"
+  },
+  "reason_codes": [
+    {
+      "rule_id": "R8",
+      "plain_reason_en": "NBE Credit Reference System clear; eligible for Starter Graduation Ladder",
+      "plain_reason_am": "በብሔራዊ ባንክ የብድር መረጃ ስርዓት ነጻ ነው፤ ለጀማሪ ብድር መስፈርት ያሟላል",
+      "plain_reason_om": "Galmee NBE irraa bilisa; Sadarkaa Liqii Jalqabaatiif ga'aa dha"
+    }
+  ],
+  "status": {
+    "idx": 105,
+    "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_id": "eotp.credit.tradeline.v1",
+  "furnisher_id": "mfi_ewa_partner_01",
+  "fayda_fin_hmac": "c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4",
+  "loan_ref_hash": "3333333333333333333333333333333333333333333333333333333333333333",
+  "facility_category": "NON_CREDIT_WAGE_LIQUIDITY",
+  "ewa_non_credit_tag": "NON_CREDIT_WAGE_LIQUIDITY",
+  "principal_etb_cents": 150000,
+  "disbursed_date": "2026-11-01",
+  "maturity_date": "2026-11-30",
+  "as_of_date": "2026-12-01",
+  "status": "PAID_ON_TIME",
+  "dpd_max_6m": 0,
+  "on_time_instalments_12m": 1,
+  "total_instalments_12m": 1,
+  "dti_ratio_bps": 0,
+  "sharia_compliant": false,
+  "apr_fields_omitted": true,
+  "dispute_freeze_active": false,
+  "nbe_crs_fayda_fin_mapped": false
+}

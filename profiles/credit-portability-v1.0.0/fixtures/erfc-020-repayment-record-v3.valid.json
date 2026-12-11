@@ -1,0 +1,36 @@
+{
+  "vct": "https://specs.idx.et/erfc-020/repayment-record/v3",
+  "iss": "https://issuer.idx.et",
+  "sub": "atok_bunna_0123456789abcdef",
+  "jti": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  "iat": 1796600000,
+  "exp": 1796686400,
+  "consent_jti": "cns_v3test00001",
+  "score_id": "scr_0123456789abcdef",
+  "intake_path": "PATH_1_TRADELINES",
+  "model_version": "idx-tradeline-10r-v3",
+  "repayment_summary": {
+    "grade": "A2",
+    "score_0_1000": 780,
+    "loans_repaid_count": 6,
+    "on_time_12m_pct": 100.0,
+    "max_dpd_6m": 0,
+    "months_since_first_loan": 24,
+    "distinct_good_lenders": 2,
+    "open_loans_and_7d_inquiries": 1,
+    "nbe_crs_negative_clear": true,
+    "coverage_cap_flag": "FULL"
+  },
+  "reason_codes": [
+    {
+      "rule_id": "R1",
+      "plain_reason_en": "6 verified loans repaid on time",
+      "plain_reason_am": "6 የተረጋገጡ ብድሮች በሰዓቱ ተመልሰዋል",
+      "plain_reason_om": "Liqiiwwan mirkanaa'an 6 yeroon deebi'aniiru"
+    }
+  ],
+  "status": {
+    "idx": 42,
+    "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt"
+  }
+}

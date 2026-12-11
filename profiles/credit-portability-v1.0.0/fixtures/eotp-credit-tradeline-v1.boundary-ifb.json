@@ -1,0 +1,21 @@
+{
+  "schema_id": "eotp.credit.tradeline.v1",
+  "furnisher_id": "bank_ifb_partner_01",
+  "fayda_fin_hmac": "b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3",
+  "loan_ref_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+  "facility_category": "IFB_MURABAHA",
+  "principal_etb_cents": 500000,
+  "disclosed_markup_etb_cents": 25000,
+  "disbursed_date": "2026-06-01",
+  "maturity_date": "2026-07-01",
+  "as_of_date": "2026-12-01",
+  "status": "PAID_ON_TIME",
+  "dpd_max_6m": 0,
+  "on_time_instalments_12m": 6,
+  "total_instalments_12m": 6,
+  "dti_ratio_bps": 3333,
+  "sharia_compliant": true,
+  "apr_fields_omitted": true,
+  "dispute_freeze_active": false,
+  "nbe_crs_fayda_fin_mapped": true
+}

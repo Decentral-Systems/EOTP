@@ -1,0 +1,36 @@
+{
+  "vct": "https://specs.idx.et/erfc-020/repayment-record/v3",
+  "iss": "https://issuer.idx.et",
+  "sub": "atok_thin_0123456789abcdef",
+  "jti": "8c2e71a4-5b9d-4c11-9a22-3e4f5a6b7c8d",
+  "iat": 1796600000,
+  "exp": 1796686400,
+  "consent_jti": "cns_v3thinfile001",
+  "score_id": "scr_1234567890abcdef",
+  "intake_path": "INSUFFICIENT_HISTORY",
+  "model_version": "idx-tradeline-10r-v3",
+  "repayment_summary": {
+    "grade": "INSUFFICIENT_HISTORY",
+    "score_0_1000": null,
+    "loans_repaid_count": 0,
+    "on_time_12m_pct": 0.0,
+    "max_dpd_6m": 0,
+    "months_since_first_loan": 1,
+    "distinct_good_lenders": 0,
+    "open_loans_and_7d_inquiries": 1,
+    "nbe_crs_negative_clear": true,
+    "coverage_cap_flag": "INSUFFICIENT_DATA"
+  },
+  "reason_codes": [
+    {
+      "rule_id": "R10",
+      "plain_reason_en": "Not enough completed repayment history to calculate a score; not a negative mark",
+      "plain_reason_am": "ነጥብ ለማስላት በቂ የተዘጋ የብድር ታሪክ የለዎትም፤ ይህ አሉታዊ መዝገብ አይደለም",
+      "plain_reason_om": "Qabxii shallaguuf seenaan liqii cufame gahaan hin jiru; kun galmee negaatiivii miti"
+    }
+  ],
+  "status": {
+    "idx": 106,
+    "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt"
+  }
+}

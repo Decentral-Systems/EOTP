@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.idx.et/schemas/eotp-credit-tradeline-v1.schema.json",
+  "title": "eotp.credit.tradeline.v1 Canonical Portability Tradeline",
+  "description": "Interoperable loan-level credit tradeline emitted by furnishing Ethiopian banks, MFIs, and digital lenders using integer etb_cents, NON_CREDIT_WAGE_LIQUIDITY isolation, and strict IFB Sharia zero-APR isolation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "furnisher_id",
+    "fayda_fin_hmac",
+    "loan_ref_hash",
+    "facility_category",
+    "principal_etb_cents",
+    "disbursed_date",
+    "maturity_date",
+    "status",
+    "dpd_max_6m",
+    "on_time_instalments_12m",
+    "total_instalments_12m",
+    "dti_ratio_bps",
+    "as_of_date",
+    "sharia_compliant",
+    "apr_fields_omitted",
+    "dispute_freeze_active",
+    "nbe_crs_fayda_fin_mapped"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": { "facility_category": { "const": "IFB_MURABAHA" } },
+        "required": ["facility_category"]
+      },
+      "then": {
+        "properties": {
+          "sharia_compliant": { "const": true },
+          "apr_fields_omitted": { "const": true },
+          "dti_ratio_bps": { "type": "integer", "minimum": 0, "maximum": 3333 }
+        },
+        "required": ["disclosed_markup_etb_cents"],
+        "not": {
+          "anyOf": [
+            { "required": ["interest_rate_pct"] },
+            { "required": ["apr_bps"] }
+          ]
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema_id": { "type": "string", "enum": ["eotp.credit.tradeline.v1", "eotp.credit.tradeline.v1.2"] },
+    "furnisher_id": { "type": "string", "minLength": 2 },
+    "fayda_fin_hmac": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "loan_ref_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "facility_category": {
+      "type": "string",
+      "enum": ["CONVENTIONAL_SHORT_CYCLE", "IFB_MURABAHA", "NON_CREDIT_WAGE_LIQUIDITY"]
+    },
+    "principal_etb_cents": { "type": "integer", "minimum": 100 },
+    "disclosed_markup_etb_cents": { "type": "integer", "minimum": 0 },
+    "disbursed_date": { "type": "string", "format": "date" },
+    "maturity_date": { "type": "string", "format": "date" },
+    "as_of_date": { "type": "string", "format": "date" },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "PAID_ON_TIME", "PAID_LATE", "DEFAULT", "WRITE_OFF"]
+    },
+    "dpd_max_6m": { "type": "integer", "minimum": 0 },
+    "dpd_current": { "type": "integer", "minimum": 0 },
+    "on_time_instalments_12m": { "type": "integer", "minimum": 0 },
+    "total_instalments_12m": { "type": "integer", "minimum": 0 },
+    "dti_ratio_bps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "interest_rate_pct": { "type": "number" },
+    "apr_bps": { "type": "integer" },
+    "sharia_compliant": { "type": "boolean" },
+    "apr_fields_omitted": { "type": "boolean" },
+    "dispute_freeze_active": { "type": "boolean" },
+    "nbe_crs_fayda_fin_mapped": { "type": "boolean" },
+    "ewa_non_credit_tag": { "type": "string", "const": "NON_CREDIT_WAGE_LIQUIDITY" },
+    "repayment_schedule_type": { "type": "string", "enum": ["STANDARD_MONTHLY", "WEEKLY_MICRO", "BULLET", "AGRI_SEASONAL", "TRADE_CYCLE"] },
+    "forbearance_reason": { "type": "string", "enum": ["NONE", "DECLARED_SHOCK", "LENDER_MODIFIED"] },
+    "forbearance_event_id": { "type": "string", "minLength": 4 },
+    "product_segment": { "type": "string", "enum": ["MICRO", "STANDARD", "MSME", "STARTER", "BNPL", "AGRI_SEASONAL"] },
+    "business_id_hmac": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "channel_id": { "type": "string", "minLength": 2 }
+  }
+}

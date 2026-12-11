@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.idx.et/schemas/erfc-022-intent-v3.3.schema.json",
+  "title": "ERFC-022 v3.3 Pre-Authentication Transaction Intent",
+  "description": "Separates pre-authentication request intent from citizen-signed ERFC-021 consent across all 7 actors and 13 flows (F1-F13).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "intent_id",
+    "flow_code",
+    "actor_role",
+    "channel",
+    "requested_lender_ids",
+    "requested_amount_etb",
+    "product_segment",
+    "language",
+    "ttl_seconds",
+    "citizen_fee_etb"
+  ],
+  "properties": {
+    "schema_id": { "type": "string", "const": "erfc.intent.v3.3" },
+    "intent_id": { "type": "string", "pattern": "^int_[A-Za-z0-9]{8,48}$" },
+    "flow_code": { "type": "string", "enum": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "F13"] },
+    "actor_role": {
+      "type": "string",
+      "enum": ["BORROWER", "FURNISHER", "LENDER", "CHANNEL_APP", "IDENTITY_PROVIDER", "REGULATOR", "SPONSOR"]
+    },
+    "channel": { "type": "string", "enum": ["CH1_SMARTPHONE_WEB", "CH2_ASSISTED_BRANCH", "CH3_USSD_SMS"] },
+    "requested_lender_ids": { "type": "array", "minItems": 0, "maxItems": 3, "items": { "type": "string" } },
+    "requested_amount_etb": { "type": "number", "minimum": 0 },
+    "product_segment": { "type": "string", "enum": ["MICRO", "STANDARD", "MSME", "STARTER", "BNPL", "AGRI_SEASONAL"] },
+    "language": { "type": "string", "enum": ["en", "am", "om", "ti", "so"] },
+    "ttl_seconds": { "type": "integer", "minimum": 60, "maximum": 900 },
+    "citizen_fee_etb": { "type": "number", "const": 0.0 }
+  }
+}

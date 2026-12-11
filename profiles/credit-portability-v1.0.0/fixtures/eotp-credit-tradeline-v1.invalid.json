@@ -1,0 +1,12 @@
+{
+  "schema_id": "eotp.credit.tradeline.v1",
+  "facility_category": "IFB_MURABAHA",
+  "principal_etb_cents": 500000,
+  "disclosed_markup_etb_cents": 45000,
+  "sharia_compliant": true,
+  "apr_fields_omitted": false,
+  "interest_rate_pct": 18.5,
+  "dpd_current": 0,
+  "dispute_freeze_active": false,
+  "nbe_crs_fayda_fin_mapped": true
+}

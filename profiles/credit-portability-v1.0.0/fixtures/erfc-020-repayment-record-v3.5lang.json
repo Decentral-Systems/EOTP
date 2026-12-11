@@ -1,0 +1,42 @@
+{
+  "vct": "https://specs.idx.et/erfc-020/repayment-record/v3.3",
+  "iss": "https://issuer.idx.et",
+  "sub": "atok_bunna_almaz_987654",
+  "jti": "11111111-2222-4333-8444-555555555555",
+  "iat": 1765380000,
+  "exp": 1765984800,
+  "consent_jti": "cns_bunna2026121001",
+  "score_id": "scr_0123456789abcdef01234567",
+  "intake_path": "PATH_1_TRADELINES",
+  "model_version": "idx-tradeline-10r-v3",
+  "repayment_summary": {
+    "grade": "A1",
+    "score_0_1000": 830,
+    "loans_repaid_count": 5,
+    "on_time_12m_pct": 99.0,
+    "max_dpd_6m": 0,
+    "months_since_first_loan": 18,
+    "distinct_good_lenders": 2,
+    "open_loans_and_7d_inquiries": 1,
+    "nbe_crs_negative_clear": true,
+    "coverage_cap_flag": "FULL"
+  },
+  "reason_codes": [
+    {
+      "rule_id": "R1",
+      "plain_reason_en": "Multiple verified loans repaid on time",
+      "plain_reason_am": "በርካታ የተረጋገጡ ብድሮች በሰዓቱ ተመልሰዋል",
+      "plain_reason_om": "Liqiiwwan mirkanaa'an hedduun yeroon deebi'aniiru",
+      "plain_reason_ti": "ብዙሓት ዝተረጋገጹ ልቓሓት ብሰዓቱ ተመሊሶም",
+      "plain_reason_so": "Deymo badan oo la xaqiijiyay ayaa waqtigooda lagu bixiyay"
+    }
+  ],
+  "status": {
+    "idx": 14,
+    "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt"
+  },
+  "passport_metadata": {
+    "passport_id": "psp_2026121001",
+    "passport_status": "VALID"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "vct": "https://specs.idx.et/erfc-020/repayment-record/v3.3",
+  "iss": "https://issuer.idx.et",
+  "sub": "atok_bunna_thin_123456",
+  "jti": "22222222-3333-4444-8555-666666666666",
+  "iat": 1765380000,
+  "exp": 1765984800,
+  "consent_jti": "cns_bunna2026121002",
+  "score_id": "scr_abcdef0123456789abcdef01",
+  "intake_path": "PATH_1_TRADELINES",
+  "model_version": "idx-tradeline-10r-v3",
+  "repayment_summary": {
+    "grade": "B1",
+    "score_0_1000": 700,
+    "loans_repaid_count": 2,
+    "on_time_12m_pct": 95.0,
+    "max_dpd_6m": 0,
+    "months_since_first_loan": 6,
+    "distinct_good_lenders": 2,
+    "open_loans_and_7d_inquiries": 1,
+    "nbe_crs_negative_clear": true,
+    "coverage_cap_flag": "FULL"
+  },
+  "reason_codes": [
+    {
+      "rule_id": "R1",
+      "plain_reason_en": "Multiple verified loans repaid on time",
+      "plain_reason_am": "በርካታ የተረጋገጡ ብድሮች በሰዓቱ ተመልሰዋል",
+      "plain_reason_om": "Liqiiwwan mirkanaa'an hedduun yeroon deebi'aniiru",
+      "plain_reason_ti": "ብዙሓት ዝተረጋገጹ ልቓሓት ብሰዓቱ ተመሊሶም",
+      "plain_reason_so": "Deymo badan oo la xaqiijiyay ayaa waqtigooda lagu bixiyay"
+    }
+  ],
+  "status": {
+    "idx": 15,
+    "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt"
+  },
+  "credit_risk_signal": {
+    "score_0_1000": 700,
+    "grade": "B1",
+    "calibrated_pd_band": {
+      "pd_point_pct": 4.7,
+      "pd_lower_pct": 3.6,
+      "pd_upper_pct": 5.8,
+      "horizon_days": 30,
+      "macro_intercept_bps": 0
+    },
+    "calibration_segment": "RETAIL_SHORT_CYCLE",
+    "calibration_version": "cal-idx-v4.2",
+    "rule_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "evidence_strength_signal": {
+    "tier_1_5": 3,
+    "composite_index_0_100": 64,
+    "coverage_cap_flag": "FULL",
+    "anchor_dominance_capped": false,
+    "components": {
+      "furnishers_score": 20,
+      "instalments_score": 13,
+      "closed_loans_score": 12,
+      "seasoning_score": 4,
+      "freshness_score": 15
+    }
+  },
+  "stacking_velocity_signal": {
+    "open_loans_count": 1,
+    "weighted_inquiries_7d_ceil": 0,
+    "v_stack_total": 1,
+    "velocity_status": "CLEAR",
+    "product_threshold_applied": "CONSUMER_4"
+  },
+  "identity_fraud_signal": {
+    "fraud_status": "CLEAR",
+    "sim_swap_cooling_active": false,
+    "device_burst_flagged": false,
+    "agent_anomaly_flagged": false,
+    "account_name_match_required": true,
+    "reason_codes": []
+  },
+  "reported_debt_burden_summary": {
+    "active_principal_etb_cents": 500000,
+    "reported_monthly_debt_service_etb_cents": 0,
+    "ifb_dsr_3333bps_compliant": null,
+    "non_underwriting_disclaimer": "REPORTED_TRADELINES_ONLY_NOT_INCOME_AFFORDABILITY"
+  },
+  "counterfactuals": [
+    {
+      "target_grade": "A2",
+      "points_needed": 20,
+      "action_code": "LEVER_ON_TIME_INSTALMENTS",
+      "sharia_ifb_mode": false,
+      "plain_text_en": "Complete 1 consecutive on-time loan repayments to strengthen your record.",
+      "plain_text_am": "1 ተከታታይ ክፍያዎችን በሰዓቱ በመፈጸም የብድር ደረጃዎን ያሻሽሉ።",
+      "plain_text_om": "Kaffaltii walitti aanu 1 yeroon raawwachuun sadarkaa kee fooyyessi.",
+      "plain_text_ti": "1 ተኸታተልቲ ክፍሊታት ብሰዓቱ ብምፍጻም ደረጃኻ ኣመሓይሽ።",
+      "plain_text_so": "Ku buuxi 1 lacag-bixin oo isku xigta waqtigooda si aad u hagaajiso darajadaada."
+    }
+  ],
+  "early_warning_signal": null
+}

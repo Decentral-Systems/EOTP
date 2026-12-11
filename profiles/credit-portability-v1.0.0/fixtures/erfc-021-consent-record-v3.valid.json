@@ -1,0 +1,50 @@
+{
+  "schema_id": "erfc.consent.record.v3",
+  "consent_jti": "cns_v32consent001",
+  "subject_pseudonym_scope": "atok_bunna_0123456789abcdef",
+  "citizen_fee_etb": 0.0,
+  "auth_context": {
+    "identity_rail": "FAYDA_36_DIGIT_SECTOR_TOKEN",
+    "esignet_auth_mode": "SMS_OTP",
+    "channel": "CH1_SMARTPHONE_WEB",
+    "language": "am"
+  },
+  "data_categories": [
+    "REPAYMENT_HISTORY",
+    "DELINQUENCY_DPD",
+    "LOAN_PRINCIPAL_AND_TENURE",
+    "SETTLEMENT_AND_PAYOFF_STATUS",
+    "NBE_CRS_NEGATIVE_STATUS"
+  ],
+  "prohibited_categories": [
+    "RAW_BANK_STATEMENTS",
+    "LINE_ITEM_NARRATIONS",
+    "RAW_SMS_LOGS",
+    "BIOMETRIC_TEMPLATES"
+  ],
+  "purpose_limitation": "SINGLE_LOAN_UNDERWRITING",
+  "requesting_party_scope": {
+    "scope_type": "LENDER_SPECIFIC",
+    "authorized_lender_ids": ["bunna_bank_sc"],
+    "borrower_opt_out_enabled": true
+  },
+  "duration_and_renewal": {
+    "consent_mode": "ONE_TIME",
+    "granted_at": "2026-12-08T16:00:00Z",
+    "expires_at": "2026-12-09T16:00:00Z",
+    "auto_renewal_allowed": false,
+    "revocation_methods": ["CH1_WEB_ONE_TAP", "CH2_SMS_REPLY_REVOKE", "CH3_USSD_MENU", "L2_DISPUTE_DESK"],
+    "revocation_legal_effect": "HALTS_FUTURE_PULLS_AND_MONITORING_SHREDS_ATOK_PRESERVES_EXISTING_LOAN_AND_WORM_AUDIT"
+  },
+  "future_updates_and_monitoring": {
+    "covers_future_tradeline_updates": false,
+    "covers_active_loan_monitoring": false,
+    "monitoring_frequency": "NONE"
+  },
+  "secondary_use_consents": {
+    "ml_outcome_label_telemetry": false,
+    "academic_and_rct_fairness_research": false,
+    "aggregated_product_analytics": false,
+    "third_party_marketing": false
+  }
+}

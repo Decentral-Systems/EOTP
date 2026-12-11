@@ -1,0 +1,29 @@
+{
+  "vct": "https://specs.idx.et/erfc-020/repayment-record/v3",
+  "iss": "https://issuer.idx.et",
+  "sub": "bad",
+  "jti": "not-a-uuid",
+  "iat": 1796600000,
+  "exp": 1796686400,
+  "consent_jti": "cns_v3test00001",
+  "score_id": "scr_0123456789abcdef",
+  "intake_path": "PATH_1_TRADELINES",
+  "model_version": "idx-tradeline-10r-v3",
+  "repayment_summary": {
+    "grade": "A2",
+    "score_0_1000": 1200,
+    "loans_repaid_count": -1,
+    "on_time_12m_pct": 100.0,
+    "max_dpd_6m": 0,
+    "months_since_first_loan": 24,
+    "distinct_good_lenders": 2,
+    "open_loans_and_7d_inquiries": 1,
+    "nbe_crs_negative_clear": true,
+    "coverage_cap_flag": "FULL"
+  },
+  "reason_codes": [],
+  "status": {
+    "idx": 42,
+    "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt"
+  }
+}

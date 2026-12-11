@@ -1,0 +1,13 @@
+{
+  "schema_id": "erfc.intent.v3.3",
+  "intent_id": "int_bunna2026120901",
+  "flow_code": "F2",
+  "actor_role": "CHANNEL_APP",
+  "channel": "CH1_SMARTPHONE_WEB",
+  "requested_lender_ids": ["LND_BUNNA_01", "LND_PARTNER_02"],
+  "requested_amount_etb": 8500,
+  "product_segment": "MICRO",
+  "language": "am",
+  "ttl_seconds": 900,
+  "citizen_fee_etb": 0.0
+}
