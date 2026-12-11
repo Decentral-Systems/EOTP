@@ -1,0 +1,129 @@
+{
+  "vct": "https://specs.idx.et/erfc-020/repayment-record/v3.3",
+  "iss": "https://issuer.idx.et",
+  "sub": "atok_faydapass_almaz_9f3a12",
+  "aud": "https://lender.bunnabank.et",
+  "jti": "33333333-4444-4555-8666-777777777777",
+  "iat": 1765454400,
+  "exp": 1768046400,
+  "consent_jti": "cns_bunna2026121101",
+  "score_id": "scr_0123456789abcdef01234567",
+  "intake_path": "PATH_1_TRADELINES",
+  "model_version": "idx-tradeline-10r-v3",
+  "credential_format": "dc+sd-jwt",
+  "disclosure_mode": "SD_JWT_SELECTIVE_PHASE2",
+  "_sd_alg": "sha-256",
+  "_sd": [
+    "u2g2H7K8mN9pQ0rS1tU2vW3xY4zA5bC6dE7fG8hI9jK",
+    "LmNoPqRsTuVwXyZ0123456789abcdefGHIJKLMNOPQR"
+  ],
+  "cnf": {
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU",
+      "y": "x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"
+    }
+  },
+  "repayment_summary": {
+    "grade": "A1",
+    "score_0_1000": 830,
+    "loans_repaid_count": 5,
+    "on_time_12m_pct": 99.0,
+    "max_dpd_6m": 0,
+    "months_since_first_loan": 18,
+    "distinct_good_lenders": 2,
+    "open_loans_and_7d_inquiries": 1,
+    "nbe_crs_negative_clear": true,
+    "coverage_cap_flag": "FULL"
+  },
+  "reason_codes": [
+    {
+      "rule_id": "R2",
+      "plain_reason_en": "99% on-time repayments over 12 months",
+      "plain_reason_am": "ባለፉት 12 ወራት 99% በሰዓቱ ተከፍሏል",
+      "plain_reason_om": "Ji'oota 12 darbanitti %99 yeroon kaffalameera",
+      "plain_reason_ti": "ኣብ ዝሓለፉ 12 ኣዋርሕ 99% ብሰዓቱ ተኸፊሉ",
+      "plain_reason_so": "99% lacag-bixintii 12-kii bilood ee la soo dhaafay waqtigeeda ayaa la bixiyay"
+    }
+  ],
+  "status": {
+    "idx": 1024,
+    "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt"
+  },
+  "credit_risk_signal": {
+    "score_0_1000": 830,
+    "grade": "A1",
+    "calibrated_pd_band": {
+      "pd_point_pct": 1.4,
+      "pd_lower_pct": 0.9,
+      "pd_upper_pct": 2.1,
+      "horizon_days": 30,
+      "macro_intercept_bps": 0
+    },
+    "calibration_segment": "RETAIL_SHORT_CYCLE",
+    "calibration_version": "cal-idx-v4.2",
+    "rule_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "evidence_strength_signal": {
+    "tier_1_5": 5,
+    "composite_index_0_100": 88,
+    "coverage_cap_flag": "FULL",
+    "anchor_dominance_capped": false,
+    "components": {
+      "furnishers_score": 22,
+      "instalments_score": 23,
+      "closed_loans_score": 16,
+      "seasoning_score": 12,
+      "freshness_score": 15
+    }
+  },
+  "stacking_velocity_signal": {
+    "open_loans_count": 1,
+    "weighted_inquiries_7d_ceil": 0,
+    "v_stack_total": 1,
+    "velocity_status": "CLEAR",
+    "product_threshold_applied": "CONSUMER_4"
+  },
+  "identity_fraud_signal": {
+    "fraud_status": "CLEAR",
+    "sim_swap_cooling_active": false,
+    "device_burst_flagged": false,
+    "agent_anomaly_flagged": false,
+    "account_name_match_required": true,
+    "reason_codes": []
+  },
+  "reported_debt_burden_summary": {
+    "active_principal_etb_cents": 350000,
+    "reported_monthly_debt_service_etb_cents": 125000,
+    "ifb_dsr_3333bps_compliant": null,
+    "non_underwriting_disclaimer": "REPORTED_TRADELINES_ONLY_NOT_INCOME_AFFORDABILITY"
+  },
+  "counterfactuals": [
+    {
+      "target_grade": "A1",
+      "points_needed": 20,
+      "action_code": "LEVER_DIVERSIFY_LENDERS",
+      "sharia_ifb_mode": false,
+      "plain_text_en": "Maintain 0 days past due across 2+ verified lenders to stay in Tier A1.",
+      "plain_text_am": "በA1 ደረጃ ለመቆየት በ2+ አበዳሪዎች ላይ ያለምንም መዘግየት ይክፈሉ።",
+      "plain_text_om": "Sadarkaa A1 keessa turuuf liqeessitoota 2+ biratti yeroon kaffali.",
+      "plain_text_ti": "ኣብ ደረጃ A1 ንምጽናሕ ብዘይ ምድንጓይ ክፈል።",
+      "plain_text_so": "Ilaali dib u dhac la'aan si aad ugu sii jirto heerka A1."
+    }
+  ],
+  "provenance_assurance": {
+    "source_categories_observed": ["BANK_MFI_TRADELINE", "DIGITAL_MICRO_CREDIT", "NBE_CRS"],
+    "dqs_weighted_avg": 92.5,
+    "ec_calendar_normalized": true,
+    "execution_mode": "VOLATILE_RAM"
+  },
+  "linked_finpass_credentials": [
+    {
+      "vct": "https://specs.idx.et/erfc-023/cashflow-affordability/v1",
+      "jti": "urn:uuid:44444444-5555-4666-8777-888888888888",
+      "credential_domain": "CASHFLOW_AFFORDABILITY"
+    }
+  ],
+  "early_warning_signal": null
+}

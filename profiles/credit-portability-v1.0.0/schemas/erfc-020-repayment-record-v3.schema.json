@@ -22,6 +22,19 @@
   ],
   "allOf": [
     {
+      "not": {
+        "anyOf": [
+          { "required": ["raw_fin"] },
+          { "required": ["raw_fan"] },
+          { "required": ["raw_msisdn"] },
+          { "required": ["raw_bank_statements"] },
+          { "required": ["raw_transactions"] },
+          { "required": ["subjectDid"] },
+          { "required": ["ab_cohort_sealed"] }
+        ]
+      }
+    },
+    {
       "if": {
         "properties": {
           "intake_path": {
@@ -411,6 +424,86 @@
         "dpd30_prob_30d_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
         "ews_band": { "type": "string", "enum": ["GREEN", "AMBER", "RED"] },
         "trigger_drivers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "aud": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+      ]
+    },
+    "cnf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jwk"],
+      "properties": {
+        "jwk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kty", "crv", "x", "y"],
+          "properties": {
+            "kty": { "type": "string", "const": "EC" },
+            "crv": { "type": "string", "enum": ["P-256", "P-384"] },
+            "x": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43,66}$" },
+            "y": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43,66}$" }
+          }
+        }
+      }
+    },
+    "_sd": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43,86}$" }
+    },
+    "_sd_alg": {
+      "type": "string",
+      "const": "sha-256"
+    },
+    "provenance_assurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_categories_observed", "dqs_weighted_avg", "ec_calendar_normalized", "execution_mode"],
+      "properties": {
+        "source_categories_observed": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "BANK_MFI_TRADELINE",
+              "DIGITAL_MICRO_CREDIT",
+              "NBE_CRS",
+              "PAYROLL_EWA",
+              "EQUB_IDDIR",
+              "UTILITY_TELECOM"
+            ]
+          }
+        },
+        "dqs_weighted_avg": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+        "ec_calendar_normalized": { "type": "boolean" },
+        "execution_mode": { "type": "string", "enum": ["VOLATILE_RAM", "AMD_SEV_SNP", "INTEL_TDX"] }
+      }
+    },
+    "linked_finpass_credentials": {
+      "type": ["array", "null"],
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vct", "jti", "credential_domain"],
+        "properties": {
+          "vct": { "type": "string", "format": "uri" },
+          "jti": { "type": "string", "minLength": 8 },
+          "credential_domain": {
+            "type": "string",
+            "enum": [
+              "CASHFLOW_AFFORDABILITY",
+              "COMMUNITY_ALTERNATIVE_DATA",
+              "MSME_BUSINESS_TAX",
+              "ASSETS_COLLATERAL"
+            ]
+          }
+        }
       }
     }
   }

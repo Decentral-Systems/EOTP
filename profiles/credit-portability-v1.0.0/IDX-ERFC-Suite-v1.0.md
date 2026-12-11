@@ -24,6 +24,18 @@ EOTP Wave 1 Public Release - Credit Portability Profile (`v1.0.0`): Normative sp
   2. **Zero Citizen Fees:** Borrowers `MUST` pay `ETB 0.00` for consent, credit pulls, Credit Passports, self-checks, and `1/5/10` business-day disputes.
   3. **Minimal Persistence (`<= 60s` Volatile RAM):** Raw furnisher tradelines and NBE CRS payloads `MUST` reside exclusively in volatile RAM during scoring (`0` raw statement tables on disk) and `MUST` be explicitly zeroed immediately after credential issuance.
 
+### 1.4 Composable FinPass Multi-Credential Architecture
+
+Rather than cramming fast-expiring credit risk, raw cashflow, community savings, MSME tax records, and collateral into a single monolithic credential, **IDX FinPass** separates fast-expiring Credit Risk (`ERFC-020 v3.3`, Wave 1 published today, `7-30d` TTL) from planned sibling Verifiable Credentials. Citizens present multiple VCs together inside `FaydaPass` via `OpenID4VP` and may link optional references via `linked_finpass_credentials`:
+
+| Composable Credential | Lifecycle & Consent Template | Role in Ecosystem |
+| :--- | :--- | :--- |
+| **Credit Record & Layered Risk Passport (`ERFC-020 v3.3`)** | Wave 1 (Published Today, `7-30d` TTL) | Core consented repayment record, 7-signal intelligence, and `dc+sd-jwt` Passport |
+| **Cashflow, Income & Affordability Attestation** | Phase 2 (NBE Sandbox, `CT-CASHFLOW`) | Verified income/cashflow affordability bands without raw bank statements |
+| **Community & Alternative Financial Standing (`Equb`/`Iddir`/Utilities)** | Phase 2 (`CT-ALTDATA`) | Alternative repayment and utility regularity attestations |
+| **MSME Business & Tax Verification VC (`MoTRI`/`TIN`/`POS`/`DSCR`)** | Phase 2/3 (`CT-MSME`, Flow `F11`) | Verified business registration, turnover, and debt-service coverage |
+| **Verified Assets & Collateral Attestation VC (`NBE CSD` / `EquityOne`)** | Phase 3 (`EDATS`) | Tokenized/registered collateral and lien-free asset attestations |
+
 ---
 
 ## 2. `EOTP-001` (`eotp.credit.tradeline.v1.2`) - Canonical Portability Tradeline
@@ -201,35 +213,41 @@ Furnishers (banks, MFIs, digital lenders, payroll/EWA platforms, cooperatives) `
 
 ---
 
-## 5. `ERFC-020 v3.3` (`erfc.repayment-record.v3.3`) - `application/dc+sd-jwt` Credential
+## 5. `ERFC-020 v3.3` - Consented Credit Record and Layered Risk Passport (IDX FinPass Core VC)
 
-`erfc-020-repayment-record-v3.schema.json` defines the signed Verifiable Credential issued in `application/dc+sd-jwt` format (`additionalProperties: false`). Deterministic `allOf` rules enforce that `PATH_2_STARTER_LADDER` (`grade: "STARTER"`) and `INSUFFICIENT_HISTORY` (`grade: "INSUFFICIENT_HISTORY"`, `coverage_cap_flag: "INSUFFICIENT_DATA"`) `MUST` set `repayment_summary.score_0_1000` to `null`.
+`erfc-020-repayment-record-v3.schema.json` defines the signed Verifiable Credential issued in `application/dc+sd-jwt` format (`additionalProperties: false`, canonical `vct`: `https://specs.idx.et/erfc-020/repayment-record/v3.3`). Deterministic `allOf` rules enforce that `PATH_2_STARTER_LADDER` (`grade: "STARTER"`) and `INSUFFICIENT_HISTORY` (`grade: "INSUFFICIENT_HISTORY"`, `coverage_cap_flag: "INSUFFICIENT_DATA"`) `MUST` set `repayment_summary.score_0_1000` to `null`. A top-level `not.anyOf` minimal-persistence privacy guard explicitly rejects `raw_fin`, `raw_fan`, `raw_msisdn`, `raw_bank_statements`, `raw_transactions`, `subjectDid`, and `ab_cohort_sealed`.
 
 | # | Field Name | Type | Req | Normative Rule & Constraint |
 | :-: | :--- | :--- | :---: | :--- |
 | 1 | `vct` | `string` | REQ | `"https://specs.idx.et/erfc-020/repayment-record/v3"` or `".../v3.3"`. |
 | 2 | `iss` | `string` | REQ | Constant `"https://issuer.idx.et"`. |
 | 3 | `sub` | `string` | REQ | Pattern `^atok_[a-z0-9_]{8,64}$`. |
-| 4 | `jti` | `string` | REQ | UUID (`format: uuid`). |
-| 5 | `iat` | `integer` | REQ | Unix timestamp (`>= 1700000000`). |
-| 6 | `exp` | `integer` | REQ | Unix timestamp (`>= 1700000000`). |
-| 7 | `consent_jti` | `string` | REQ | Pattern `^cns_[A-Za-z0-9]{10,48}$`. |
-| 8 | `score_id` | `string` | REQ | Pattern `^scr_[a-f0-9]{16,32}$`. |
-| 9 | `intake_path` | `enum` | REQ | `PATH_1_TRADELINES`, `PATH_2_STARTER_LADDER`, `INSUFFICIENT_HISTORY`. |
-| 10 | `model_version` | `enum` | REQ | `idx-tradeline-10r-v3` or `idx-shadow-ml-v3`. |
-| 11 | `credential_format` | `enum` | OPT | `dc+sd-jwt` or `jwt-vc-json`. |
-| 12 | `disclosure_mode` | `enum` | OPT | `SUMMARY_V0_PILOT` or `SD_JWT_SELECTIVE_PHASE2`. |
-| 13 | `repayment_summary` | `object` | REQ | `grade`, `score_0_1000` (`300..900` or `null`), `loans_repaid_count`, `on_time_12m_pct`, `max_dpd_6m`, `months_since_first_loan`, `distinct_good_lenders`, `open_loans_and_7d_inquiries`, `nbe_crs_negative_clear`, `coverage_cap_flag`. |
-| 14 | `reason_codes` | `array` | REQ | `minItems: 1`; `rule_id` (`R1-R10`), `plain_reason_en/am/om` (req) + `ti/so` (opt). |
-| 15 | `status` | `object` | REQ | W3C Bitstring Status List: `idx` (`>= 0`) and `uri` (`format: uri`). |
-| 16 | `passport_metadata` | `object` | OPT | `passport_id` (`^psp_[A-Za-z0-9]{8,32}$`), `passport_status`, optional `superseded_by_score_id`. |
-| 17 | `credit_risk_signal` | `object` | OPT | `score_0_1000`, `grade`, `calibrated_pd_band`, `calibration_segment`, `calibration_version`, `rule_config_sha256`. |
-| 18 | `evidence_strength_signal` | `object` | OPT | `tier_1_5` (`1..5`), `composite_index_0_100`, `coverage_cap_flag`, `anchor_dominance_capped`, 5 `components`. |
-| 19 | `stacking_velocity_signal` | `object` | OPT | `open_loans_count`, `weighted_inquiries_7d_ceil`, `v_stack_total`, `velocity_status`, `product_threshold_applied`. |
-| 20 | `identity_fraud_signal` | `object` | OPT | `fraud_status`, `sim_swap_cooling_active`, `device_burst_flagged`, `agent_anomaly_flagged`, `account_name_match_required`, `reason_codes`. |
-| 21 | `reported_debt_burden_summary` | `object` | OPT | `active_principal_etb_cents`, `reported_monthly_debt_service_etb_cents`, `ifb_dsr_3333bps_compliant`, `non_underwriting_disclaimer: "REPORTED_TRADELINES_ONLY_NOT_INCOME_AFFORDABILITY"`. |
-| 22 | `counterfactuals` | `array` | OPT | `maxItems: 3`; `target_grade`, `points_needed`, `action_code`, 5-language `plain_text_*`. |
-| 23 | `early_warning_signal` | `object` | OPT | Nullable; `ews_phase: "PHASE_2_T4_MONITORING"`, `dpd30_prob_30d_pct`, `ews_band`, `trigger_drivers`. |
+| 4 | `aud` | `string/array` | OPT | Verifier / lender audience binding (`draft-ietf-oauth-sd-jwt-vc-28`). |
+| 5 | `jti` | `string` | REQ | UUID (`format: uuid`). |
+| 6 | `iat` | `integer` | REQ | Unix timestamp (`>= 1700000000`). |
+| 7 | `exp` | `integer` | REQ | Unix timestamp (`>= 1700000000`). |
+| 8 | `cnf` | `object` | OPT | Holder-bound `jwk` (`kty: "EC"`, `crv: P-256/P-384`, `x`, `y`) for `FaydaPass`. |
+| 9 | `_sd` | `array` | OPT | Salted SHA-256 selective-disclosure digests (`^[A-Za-z0-9_-]{43,86}$`). |
+| 10 | `_sd_alg` | `string` | OPT | Constant `"sha-256"` when `_sd` is present. |
+| 11 | `consent_jti` | `string` | REQ | Pattern `^cns_[A-Za-z0-9]{10,48}$`. |
+| 12 | `score_id` | `string` | REQ | Pattern `^scr_[a-f0-9]{16,32}$`. |
+| 13 | `intake_path` | `enum` | REQ | `PATH_1_TRADELINES`, `PATH_2_STARTER_LADDER`, `INSUFFICIENT_HISTORY`. |
+| 14 | `model_version` | `enum` | REQ | `idx-tradeline-10r-v3` or `idx-shadow-ml-v3`. |
+| 15 | `credential_format` | `enum` | OPT | `dc+sd-jwt` or `jwt-vc-json`. |
+| 16 | `disclosure_mode` | `enum` | OPT | `SUMMARY_V0_PILOT` or `SD_JWT_SELECTIVE_PHASE2`. |
+| 17 | `repayment_summary` | `object` | REQ | `grade`, `score_0_1000` (`300..900` or `null`), `loans_repaid_count`, `on_time_12m_pct`, `max_dpd_6m`, `months_since_first_loan`, `distinct_good_lenders`, `open_loans_and_7d_inquiries`, `nbe_crs_negative_clear`, `coverage_cap_flag`. |
+| 18 | `reason_codes` | `array` | REQ | `minItems: 1`; `rule_id` (`R1-R10`), `plain_reason_en/am/om` (req) + `ti/so` (opt). |
+| 19 | `status` | `object` | REQ | W3C Bitstring Status List: `idx` (`>= 0`) and `uri` (`format: uri`). |
+| 20 | `passport_metadata` | `object` | OPT | `passport_id` (`^psp_[A-Za-z0-9]{8,32}$`), `passport_status`, optional `superseded_by_score_id`. |
+| 21 | `credit_risk_signal` | `object` | OPT | `score_0_1000`, `grade`, `calibrated_pd_band`, `calibration_segment`, `calibration_version`, `rule_config_sha256`. |
+| 22 | `evidence_strength_signal` | `object` | OPT | `tier_1_5` (`1..5`), `composite_index_0_100`, `coverage_cap_flag`, `anchor_dominance_capped`, 5 `components`. |
+| 23 | `stacking_velocity_signal` | `object` | OPT | `open_loans_count`, `weighted_inquiries_7d_ceil`, `v_stack_total`, `velocity_status`, `product_threshold_applied`. |
+| 24 | `identity_fraud_signal` | `object` | OPT | `fraud_status`, `sim_swap_cooling_active`, `device_burst_flagged`, `agent_anomaly_flagged`, `account_name_match_required`, `reason_codes`. |
+| 25 | `reported_debt_burden_summary` | `object` | OPT | `active_principal_etb_cents`, `reported_monthly_debt_service_etb_cents`, `ifb_dsr_3333bps_compliant`, `non_underwriting_disclaimer: "REPORTED_TRADELINES_ONLY_NOT_INCOME_AFFORDABILITY"`. |
+| 26 | `counterfactuals` | `array` | OPT | `maxItems: 3`; `target_grade`, `points_needed`, `action_code`, 5-language `plain_text_*`. |
+| 27 | `provenance_assurance` | `object` | OPT | `source_categories_observed`, `dqs_weighted_avg` (`0..100`), `ec_calendar_normalized`, `execution_mode` (`VOLATILE_RAM`/`AMD_SEV_SNP`/`INTEL_TDX`). |
+| 28 | `linked_finpass_credentials` | `array/null` | OPT | Up to `10` composable FinPass VC pointers (`vct`, `jti`, `credential_domain`). |
+| 29 | `early_warning_signal` | `object` | OPT | Nullable; `ews_phase: "PHASE_2_T4_MONITORING"`, `dpd30_prob_30d_pct`, `ews_band`, `trigger_drivers`. |
 
 ### 5.1 Dual-Track Credential Delivery (`Passport v0` -> `FaydaPass`)
 
@@ -270,19 +288,78 @@ Furnishers (banks, MFIs, digital lenders, payroll/EWA platforms, cooperatives) `
       "rule_id": "R2",
       "plain_reason_en": "99% on-time repayments over 12 months",
       "plain_reason_am": "ባለፉት 12 ወራት 99% በወቅቱ ተከፍሏል",
-      "plain_reason_om": "Ji'oota 12 darbanitti %99 yeroon kaffalameera"
+      "plain_reason_om": "Ji'oota 12 darbanitti %99 yeroon kaffalameera",
+      "plain_reason_ti": "ኣብ ዝሓለፉ 12 ኣዋርሕ 99% ብሰዓቱ ተኸፊሉ",
+      "plain_reason_so": "99% lacag-bixintii 12-kii bilood waqtigeeda ayaa la bixiyay"
     }
   ],
-  "status": { "idx": 1024, "uri": "https://status.idx.et/bitstring/2026-12" }
+  "status": { "idx": 1024, "uri": "https://api.idx.et/v3/status/finpass-v3-01.jwt" },
+  "credit_risk_signal": {
+    "score_0_1000": 830,
+    "grade": "A1",
+    "calibrated_pd_band": { "pd_point_pct": 1.4, "pd_lower_pct": 0.9, "pd_upper_pct": 2.1, "horizon_days": 30, "macro_intercept_bps": 0 },
+    "calibration_segment": "RETAIL_SHORT_CYCLE",
+    "calibration_version": "cal-idx-v4.2",
+    "rule_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "evidence_strength_signal": {
+    "tier_1_5": 5,
+    "composite_index_0_100": 88,
+    "coverage_cap_flag": "FULL",
+    "anchor_dominance_capped": false,
+    "components": { "furnishers_score": 22, "instalments_score": 23, "closed_loans_score": 16, "seasoning_score": 12, "freshness_score": 15 }
+  },
+  "stacking_velocity_signal": {
+    "open_loans_count": 1,
+    "weighted_inquiries_7d_ceil": 0,
+    "v_stack_total": 1,
+    "velocity_status": "CLEAR",
+    "product_threshold_applied": "CONSUMER_4"
+  },
+  "identity_fraud_signal": {
+    "fraud_status": "CLEAR",
+    "sim_swap_cooling_active": false,
+    "device_burst_flagged": false,
+    "agent_anomaly_flagged": false,
+    "account_name_match_required": true,
+    "reason_codes": []
+  },
+  "reported_debt_burden_summary": {
+    "active_principal_etb_cents": 350000,
+    "reported_monthly_debt_service_etb_cents": 125000,
+    "ifb_dsr_3333bps_compliant": null,
+    "non_underwriting_disclaimer": "REPORTED_TRADELINES_ONLY_NOT_INCOME_AFFORDABILITY"
+  },
+  "counterfactuals": [
+    {
+      "target_grade": "A1",
+      "points_needed": 20,
+      "action_code": "LEVER_DIVERSIFY_LENDERS",
+      "sharia_ifb_mode": false,
+      "plain_text_en": "Maintain 0 days past due across 2+ verified lenders to stay in Tier A1.",
+      "plain_text_am": "በA1 ደረጃ ለመቆየት በ2+ አበዳሪዎች ላይ ያለምንም መዘግየት ይክፈሉ።",
+      "plain_text_om": "Sadarkaa A1 keessa turuuf liqeessitoota 2+ biratti yeroon kaffali.",
+      "plain_text_ti": "ኣብ ደረጃ A1 ንምጽናሕ ብዘይ ምድንጓይ ክፈል።",
+      "plain_text_so": "Ilaali dib u dhac la'aan si aad ugu sii jirto heerka A1."
+    }
+  ],
+  "provenance_assurance": {
+    "source_categories_observed": ["BANK_MFI_TRADELINE", "DIGITAL_MICRO_CREDIT", "NBE_CRS"],
+    "dqs_weighted_avg": 92.5,
+    "ec_calendar_normalized": true,
+    "execution_mode": "VOLATILE_RAM"
+  },
+  "linked_finpass_credentials": [],
+  "early_warning_signal": null
 }
 ```
 
 ---
 
-## 6. Security, Privacy & 14-Fixture Conformance Matrix
+## 6. Security, Privacy & 16-Fixture Conformance Matrix
 
 - **Cryptographic Isolation:** Institutional `TLS 1.3 mTLS` (`ECDSA P-256`) + `private_key_jwt` + `HKDF-SHA256` 4-domain key separation (`lender_atok`, `furnisher_fin`, `rct_ab`, `ml_train`).
-- **Automated Conformance:** Run `python verify_conformance.py` inside `profiles/credit-portability-v1.0.0/` (`zenodo-release-v1.0.0/`) to validate all `4` Draft 2020-12 schemas against all `14` fixtures (`exit code 0`).
+- **Automated Conformance:** Run `python verify_conformance.py` inside `profiles/credit-portability-v1.0.0/` (`zenodo-release-v1.0.0/`) to validate all `4` Draft 2020-12 schemas against all `16` fixtures (`11` PASS + `5` REJECT, `exit code 0`).
 
 | # | Fixture Filename | Schema | Expected | Normative Rule Verified |
 | :-: | :--- | :--- | :---: | :--- |
@@ -295,8 +372,10 @@ Furnishers (banks, MFIs, digital lenders, payroll/EWA platforms, cooperatives) `
 | 7 | `erfc-020-repayment-record-v3.insufficient.json` | `erfc-020-repayment-record-v3` | `PASS` | `INSUFFICIENT_HISTORY` (`score: null`, `INSUFFICIENT_DATA`) |
 | 8 | `erfc-020-repayment-record-v3.5lang.json` | `erfc-020-repayment-record-v3` | `PASS` | 5-language reason codes (`en`, `am`, `om`, `ti`, `so`) |
 | 9 | `erfc-020-repayment-record-v3.v42.json` | `erfc-020-repayment-record-v3` | `PASS` | `v4.2` 7-signal blocks + `dc+sd-jwt` + counterfactuals |
-| 10 | `erfc-020-repayment-record-v3.invalid.json` | `erfc-020-repayment-record-v3` | `REJECT` | Rejects non-null numeric score on `STARTER` / invalid properties |
-| 11 | `erfc-021-consent-record-v3.valid.json` | `erfc-021-consent-record-v3` | `PASS` | Valid unbundled `CT-LENDER` consent artifact (`citizen_fee_etb: 0.0`) |
-| 12 | `erfc-021-consent-record-v3.invalid.json` | `erfc-021-consent-record-v3` | `REJECT` | Rejects `auto_renewal_allowed: true` / prohibited categories |
-| 13 | `erfc-022-intent-v3.3.valid.json` | `erfc-022-intent-v3.3` | `PASS` | Valid `erfc.intent.v3.3` 7-actor intent envelope |
-| 14 | `erfc-022-intent-v3.3.invalid.json` | `erfc-022-intent-v3.3` | `REJECT` | Rejects non-zero citizen fee / invalid flow enum |
+| 10 | `erfc-020-repayment-record-v3.phase2-sdjwt.json` | `erfc-020-repayment-record-v3` | `PASS` | Phase 2 `dc+sd-jwt` (`aud`, `cnf.jwk`, `_sd`, `_sd_alg`, `provenance_assurance`, `linked_finpass_credentials`) |
+| 11 | `erfc-020-repayment-record-v3.invalid.json` | `erfc-020-repayment-record-v3` | `REJECT` | Rejects non-null numeric score on `STARTER` / invalid properties |
+| 12 | `erfc-020-repayment-record-v3.invalid-pii-leak.json` | `erfc-020-repayment-record-v3` | `REJECT` | Rejects forbidden `raw_fin` / `raw_bank_statements` PII keys (`not.anyOf`) |
+| 13 | `erfc-021-consent-record-v3.valid.json` | `erfc-021-consent-record-v3` | `PASS` | Valid unbundled `CT-LENDER` consent artifact (`citizen_fee_etb: 0.0`) |
+| 14 | `erfc-021-consent-record-v3.invalid.json` | `erfc-021-consent-record-v3` | `REJECT` | Rejects `auto_renewal_allowed: true` / prohibited categories |
+| 15 | `erfc-022-intent-v3.3.valid.json` | `erfc-022-intent-v3.3` | `PASS` | Valid `erfc.intent.v3.3` 7-actor intent envelope |
+| 16 | `erfc-022-intent-v3.3.invalid.json` | `erfc-022-intent-v3.3` | `REJECT` | Rejects non-zero citizen fee / invalid flow enum |
