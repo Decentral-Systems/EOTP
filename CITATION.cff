@@ -3,7 +3,7 @@ message: "If you use the EOTP Wave 1 Credit Portability Profile, please cite it 
 title: "EOTP Wave 1 Public Release - Credit Portability Profile (v1.0.0): EOTP-001, ERFC-020, ERFC-021, and ERFC-022 (v3.3)"
 version: "1.0.0"
 date-released: "2026-12-11"
-doi: "10.5281/zenodo.RESERVED"
+doi: "10.5281/zenodo.25096654"
 authors:
   - family-names: "Bogale"
     given-names: "Nathan"

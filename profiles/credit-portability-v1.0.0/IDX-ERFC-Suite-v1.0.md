@@ -5,7 +5,7 @@
 | **Document Title** | EOTP Wave 1 Public Release - Credit Portability Profile (`v1.0.0`) |
 | **Release Date** | `2026-12-11` |
 | **Author** | Nathan Bogale (Sole Founder & CEO, Decentral Technologies PLC, Addis Ababa, Ethiopia) |
-| **DOI** | `10.5281/zenodo.RESERVED` |
+| **DOI** | `10.5281/zenodo.25096654` |
 | **Dual Licenses** | `CC-BY-4.0` (Normative Specification Text) / `Apache-2.0` (JSON Schemas, Fixtures, Conformance Runner) |
 | **Canonical Standards Repository** | `https://github.com/Decentral-Systems/EOTP` |
 | **Reference Implementation & Live Demo Repository** | `https://github.com/nathanbogale/IDX` |

@@ -2,7 +2,7 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/Prose-CC--BY--4.0-blue.svg)](LICENSE-CC-BY-4.0.txt)
 [![License: Apache 2.0](https://img.shields.io/badge/Schemas-Apache--2.0-green.svg)](LICENSE-APACHE-2.0.txt)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-Reserved%20(Dec%202026)-lightgrey.svg)](CITATION.cff)
+[![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25096654-blue.svg)](CITATION.cff)
 
 **Maintainer:** Decentral Technologies PLC (Addis Ababa, Ethiopia)
 **Reference Implementation & Live Demo (IDX FinPass):** https://github.com/nathanbogale/IDX | https://idx.decentral.technology
@@ -37,3 +37,4 @@ python verify_conformance.py
 - **Wave 5 (Planned):** AI Assurance, Governance & Climate / EUDR Traceability (`Watchdog` / `Agaz AI`)
 
 See [REGISTRY.md](REGISTRY.md) for the public standards index.
+
